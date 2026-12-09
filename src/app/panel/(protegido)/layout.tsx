@@ -13,7 +13,7 @@ const SECCIONES = [
 
 /** Todo lo que está dentro exige un administrador (además de requireAdmin en cada acción). */
 export default async function LayoutProtegido({ children }: { children: React.ReactNode }) {
-  const admin = await adminOIngresar();
+  await adminOIngresar();
 
   return (
     <>
@@ -28,7 +28,7 @@ export default async function LayoutProtegido({ children }: { children: React.Re
           </div>
           <div className="ml-auto flex items-center gap-1">
             {/* Volver a la cuenta (o al sitio) sin cerrar sesión. */}
-            <Link href="/cuenta" className={buttonStyles('ghost', 'sm')} title={admin.email}>
+            <Link href="/cuenta" className={buttonStyles('ghost', 'sm')}>
               <ArrowLeft className="w-4 h-4" /> Mi cuenta
             </Link>
             <Link href="/" className={buttonStyles('ghost', 'sm', 'px-2.5 sm:px-3.5')} aria-label="Ver el sitio">
