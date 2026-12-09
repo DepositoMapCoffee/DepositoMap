@@ -1,5 +1,6 @@
 import Link from 'next/link';
-import { Logo, NavPanel } from '@/shared/ui';
+import { ArrowLeft, Globe } from 'lucide-react';
+import { Logo, NavPanel, buttonStyles } from '@/shared/ui';
 import { adminOIngresar, BotonSalir } from '@/modules/identidad';
 
 export const dynamic = 'force-dynamic';
@@ -25,8 +26,14 @@ export default async function LayoutProtegido({ children }: { children: React.Re
           <div className="order-3 w-full sm:order-none sm:w-auto sm:flex-1">
             <NavPanel items={SECCIONES} />
           </div>
-          <div className="ml-auto flex items-center gap-2">
-            <span className="hidden md:inline text-xs text-on-surface-muted truncate max-w-48">{admin.email}</span>
+          <div className="ml-auto flex items-center gap-1">
+            {/* Volver a la cuenta (o al sitio) sin cerrar sesión. */}
+            <Link href="/cuenta" className={buttonStyles('ghost', 'sm')} title={admin.email}>
+              <ArrowLeft className="w-4 h-4" /> Mi cuenta
+            </Link>
+            <Link href="/" className={buttonStyles('ghost', 'sm', 'px-2.5 sm:px-3.5')} aria-label="Ver el sitio">
+              <Globe className="w-4 h-4" /> <span className="hidden sm:inline">Ver sitio</span>
+            </Link>
             <BotonSalir />
           </div>
         </div>
